@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>mimotion 简单网页版</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      background: #f5f7fb;
+      color: #172033;
+    }
+    .wrap {
+      max-width: 520px;
+      margin: 60px auto;
+      padding: 0 18px;
+    }
+    .card {
+      background: white;
+      border-radius: 18px;
+      padding: 28px;
+      box-shadow: 0 10px 30px rgba(17, 24, 39, 0.08);
+    }
+    h1 {
+      margin: 0 0 8px;
+      font-size: 26px;
+    }
+    .desc {
+      margin: 0 0 24px;
+      color: #64748b;
+      line-height: 1.6;
+    }
+    label {
+      display: block;
+      margin-top: 16px;
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+    input {
+      width: 100%;
+      box-sizing: border-box;
+      border: 1px solid #d7deea;
+      border-radius: 12px;
+      padding: 12px 14px;
+      font-size: 16px;
+      outline: none;
+    }
+    input:focus {
+      border-color: #2563eb;
+      box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+    }
+    button {
+      width: 100%;
+      margin-top: 22px;
+      border: 0;
+      border-radius: 12px;
+      padding: 13px 16px;
+      background: #2563eb;
+      color: white;
+      font-size: 16px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+    button:hover { background: #1d4ed8; }
+    .result {
+      margin-top: 20px;
+      padding: 14px;
+      border-radius: 12px;
+      white-space: pre-wrap;
+      line-height: 1.5;
+    }
+    .ok {
+      background: #ecfdf5;
+      border: 1px solid #86efac;
+      color: #166534;
+    }
+    .bad {
+      background: #fef2f2;
+      border: 1px solid #fecaca;
+      color: #991b1b;
+    }
+    .warn {
+      margin-top: 18px;
+      font-size: 13px;
+      color: #64748b;
+      line-height: 1.6;
+    }
+  </style>
+</head>
+<body>
+  <main class="wrap">
+    <section class="card">
+      <h1>mimotion 简单网页版</h1>
+      <p class="desc">输入 Zepp Life/小米运动手机号或邮箱、密码和目标步数，提交后立即执行一次。</p>
+
+      <form method="post" action="/submit">
+        <label for="account">手机号或邮箱</label>
+        <input id="account" name="account" autocomplete="username" required placeholder="13800138000 或 name@example.com" />
+
+        <label for="password">密码</label>
+        <input id="password" name="password" type="password" autocomplete="current-password" required />
+
+        <label for="step">目标步数</label>
+        <input id="step" name="step" inputmode="numeric" required placeholder="例如 20000" />
+
+        <button type="submit">提交步数</button>
+      </form>
+
+      {% if result %}
+      <div class="result {% if result.ok %}ok{% else %}bad{% endif %}">
+账号：{{ result.account_masked }}
+{{ result.message }}
+      </div>
+      {% endif %}
+
+      <div class="warn">
+        安全提示：这个简单版不保存账号密码，也不写数据库。请只部署给自己使用；如果放到公网，务必配置 HTTPS，并考虑加访问密码。
+      </div>
+    </section>
+  </main>
+</body>
+</html>
