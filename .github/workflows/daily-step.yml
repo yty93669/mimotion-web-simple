@@ -1,0 +1,40 @@
+name: Daily Zepp Step
+
+on:
+  schedule:
+    - cron: "0 8 * * *"
+      timezone: "Asia/Shanghai"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: daily-zepp-step
+  cancel-in-progress: false
+
+jobs:
+  submit-step:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    env:
+      ZEPP_ACCOUNT: ${{ secrets.ZEPP_ACCOUNT }}
+      ZEPP_PASSWORD: ${{ secrets.ZEPP_PASSWORD }}
+      ZEPP_STEP_MIN: "20000"
+      ZEPP_STEP_MAX: "21000"
+      MAX_DELAY_SECONDS: ${{ github.event_name == 'schedule' && '1800' || '0' }}
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.11"
+          cache: pip
+
+      - name: Install dependencies
+        run: pip install -r requirements.txt
+
+      - name: Submit random step count
+        run: python run_scheduled.py
